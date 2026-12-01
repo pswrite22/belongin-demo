@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belongin Professional</title>
+<style>
+:root{--ink:#1A1D3A;--teal:#0B7A75;--teal2:#2FA597;--mint:#DDF3EE;--gold:#FF9F43;--paper:#F2F4EE;--line:#D3D8EA;--muted:#555A78;--rose:#E8508A;--blue:#0B7A75;--green:#0FA38F;--purple:#6A4DE0;--logo:#2D46C8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+h1,h2,h3{font-weight:800;margin:0 0 .35em;line-height:1.12}
+.app{min-height:100vh}
+.rail{background:var(--ink);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 16px;font-family:Georgia,serif;font-size:21px;font-weight:700}
+.bd{position:relative;width:34px;height:22px}.bd i{position:absolute;top:0;width:22px;height:22px;border-radius:50%}.bd i:first-child{left:0;background:var(--teal2)}.bd i:last-child{left:12px;background:var(--gold)}
+.brand small{display:block;font-family:Arial;font-size:11px;letter-spacing:.14em;color:#9fd6cf;font-weight:700}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#cfe2e8;font-weight:700;font-size:15px}
+.rail button:hover{background:rgba(255,255,255,.08)}.rail button.on{background:var(--teal);color:#fff}
+.rail .ic{width:20px;height:20px;border:2px solid currentColor;border-radius:6px;display:inline-block;flex:none}
+.rail .me{margin-top:auto;background:rgba(255,255,255,.08);border-radius:12px;padding:12px;font-size:13px}
+.n{background:var(--gold);color:var(--ink);border-radius:99px;font-size:11px;padding:1px 7px;margin-left:auto}
+main{padding:26px 32px 60px;max-width:1180px}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap}
+.top input{max-width:420px}
+.view{display:none}.view.on{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.rail .me{display:none}.cols{grid-template-columns:1fr}main{padding:18px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h3{font-size:18px}
+input,select,textarea{font:inherit;width:100%;border:1px solid #b9c4c0;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+.btn{font:inherit;font-weight:700;border-radius:10px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);padding:8px 16px;cursor:pointer}
+.btn.fill{background:var(--teal);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}.btn.sm{padding:5px 12px;font-size:14px}
+.btn:hover{filter:brightness(.96)}
+.chip{display:inline-block;border:1px solid #b9c4c0;border-radius:8px;padding:5px 11px;font:inherit;font-size:13px;font-weight:700;background:#fff;color:var(--ink);cursor:pointer;margin:0 6px 8px 0}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{display:inline-block;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700;margin:0 6px 6px 0;background:var(--mint);color:#07514d}
+.tag.gold{background:#FFF1CC;color:#6b4a00}.tag.rose{background:#FDE4EC;color:#8a2447}
+.av{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:18px}
+.person{display:flex;gap:14px}.muted{color:var(--muted)}.small{font-size:13px}
+.post .hd{display:flex;gap:12px;align-items:center}.post p{margin:12px 0}
+.acts{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.acts button{all:unset;cursor:pointer;font-weight:700;font-size:14px;color:var(--muted);padding:5px 10px;border-radius:8px}.acts button:hover{background:var(--mint)}.acts button.on{color:var(--teal)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.hero{background:linear-gradient(120deg,var(--ink),#16415a);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;background:var(--teal2);opacity:.55}.hero h1{font-size:30px;margin:0 0 6px;position:relative}.hero p{margin:0;max-width:560px;color:#d3e6ec;position:relative}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sw{width:38px;height:22px;border-radius:99px;background:#c7cfcc;position:relative;cursor:pointer;border:0;flex:none}.sw:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}.sw.on{background:var(--teal)}.sw.on:after{left:19px}
+.inbox{display:grid;grid-template-columns:260px 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-height:440px}
+.th{padding:13px 16px;border-bottom:1px solid var(--line);cursor:pointer}.th.on{background:var(--mint)}.th small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgs{padding:16px;display:flex;flex-direction:column;gap:8px;min-height:300px;max-height:340px;overflow:auto}.m{max-width:75%;padding:9px 13px;border-radius:12px;background:#EEF1EF}.m.me{align-self:flex-end;background:var(--teal);color:#fff}
+.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.gate{position:fixed;inset:0;background:rgba(16,37,58,.92);z-index:99;display:grid;place-items:center;padding:20px}
+.gate .box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:28px}
+.gate .err{color:#B3261E;font-weight:700;min-height:22px;margin:6px 0}
+.sep{height:1px;background:var(--line);margin:12px 0}
+
+.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:18px;padding:8px 24px;flex-wrap:wrap}
+.tb-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;white-space:nowrap}.tb-brand small{font-size:10px;letter-spacing:.14em;background:var(--ink);color:#fff;padding:2px 8px;border-radius:99px;font-weight:800}
+.tb-brand .bd i:first-child{background:var(--logo)}
+.tb-search{flex:1 1 220px;max-width:320px}.tb-search input{border-radius:99px;background:var(--paper);border:1.5px solid var(--line);padding:9px 16px}
+.tnav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.tnav button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 14px;border-radius:12px;font-size:12px;font-weight:700;color:var(--muted);position:relative;border-bottom:3px solid transparent}
+.tnav button:hover{background:var(--paper)}.tnav button.on{color:var(--ink);border-bottom-color:var(--gold)}
+.tnav .ic{width:22px;height:22px;border-radius:50%;display:block}.tnav .n{position:absolute;top:2px;right:8px;background:var(--rose);color:#fff;margin:0}
+main{max-width:1240px;margin:0 auto;padding:22px 24px 60px}
+.cols3{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:20px;align-items:start}
+@media(max-width:1000px){.cols3{grid-template-columns:1fr}}
+.profcard{padding:0;overflow:hidden;position:sticky;top:78px}.profcard .cover{height:84px;background:var(--blue);position:relative;overflow:hidden}
+.profcard .cover:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:var(--gold);right:-30px;top:-50px}.profcard .cover:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#fff;opacity:.2;left:40px;bottom:-60px}
+.profcard .body{padding:0 16px 16px;margin-top:-30px;position:relative;z-index:2}.profcard .av{width:60px;height:60px;border-radius:50%;border:3px solid #fff;font-size:22px}
+.stat{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}.stat b{color:var(--blue)}
+.hero{background:var(--blue);color:#fff;border-radius:22px;padding:26px 28px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-80px;width:230px;height:230px;border-radius:50%;background:var(--gold);opacity:1}
+.hero:before{content:"";position:absolute;right:90px;bottom:-110px;width:170px;height:170px;border-radius:50%;background:#fff;opacity:.18}
+.hero h1{font-size:34px;margin:0 0 6px;position:relative;z-index:2}.hero p{margin:0;max-width:600px;color:rgba(255,255,255,.93);position:relative;z-index:2}
+.hero.orange{background:var(--gold);color:var(--ink)}.hero.orange p{color:var(--ink)}.hero.orange:after{background:var(--blue)}
+.hero.purple{background:var(--purple)}.hero.purple:after{background:var(--rose)}.hero.green{background:#2D46C8}.hero.green:after{background:var(--gold)}.hero.navy{background:var(--ink)}.hero.navy:after{background:var(--blue)}
+.card{border:2px solid var(--ink);border-radius:18px}.card h3{font-size:18px}
+.btn{border-radius:99px;border:2px solid var(--ink);color:var(--ink)}.btn.fill{background:var(--blue);border-color:var(--blue);color:#fff}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chip{border:2px solid var(--ink);border-radius:99px}.chip.on{background:var(--blue);border-color:var(--blue)}
+.av{border-radius:50%}.m.me{background:var(--blue)}.th.on{background:var(--mint)}
+.post .tag.gold{background:#FFE8CC}
+.gate{background:var(--blue)}.gate .box{border:3px solid var(--ink)}
+.sw.on{background:var(--blue)}
+</style></head><body>
+<div class="gate" id="gate"><div class="box">
+ <div class="brand" style="color:var(--ink);padding:0 0 10px"><span class="bd"><i></i><i></i></span><span>Belongin <small style="color:var(--teal)">PROFESSIONAL</small></span></div>
+ <h2>Welcome. Choose your title to continue.</h2>
+ <p class="muted">Your title appears on your professional profile, so colleagues can find you by field. Seeking a new role and retired are welcome here too.</p>
+ <label class="small" style="font-weight:700" for="gSel">Your profession or title (required)</label>
+ <select id="gSel"><option value="">Choose one</option></select>
+ <label class="small" style="font-weight:700;display:block;margin-top:12px" for="gName">Your name</label><input id="gName" value="Jess Morgan">
+ <div class="err" id="gErr"></div>
+ <button class="btn fill" id="gGo" style="width:100%;padding:12px">Continue to Belongin Professional</button>
+ <p class="small muted" style="margin-bottom:0">Separate paid plan, not part of Free, Standard or Premium. Preview with sample members; nothing is saved.</p>
+</div></div>
+
+<div class="app">
+<header class="topbar"><div class="tb-brand"><span class="bd"><i></i><i></i></span>Belongin <small>PROFESSIONAL</small></div>
+ <div class="tb-search"><input id="homeQ" placeholder="Search people, fields and posts"></div>
+ <nav class="tnav" id="rail"></nav></header>
+<main>
+<section class="view" id="v-home">
+  <div class="cols3"><div>
+  <div class="card profcard" id="profCard"></div></div><div>
+  <div class="card"><h3>Share with your field</h3><textarea id="pText" placeholder="Share an update, ask a question or post an opportunity"></textarea>
+   <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><select id="pType" style="max-width:200px"><option>Update</option><option>Question</option><option>Opportunity</option><option>Event</option></select><button class="btn fill" id="pGo">Post</button><span class="small muted" id="pMsg" style="align-self:center"></span></div></div>
+  <div id="fchips"></div><div id="feed"></div>
+ </div>
+ <div>
+  <div class="card"><h3>Open to</h3><p class="small muted">Show what you are open to. It appears on your profile.</p><div id="openTo"></div></div>
+  <div class="card"><h3>People to meet</h3><div id="suggest"></div></div>
+  <div class="card"><h3>Professional events</h3><div id="sideEv"></div></div>
+ </div></div>
+</section>
+
+<section class="view" id="v-network">
+ <div class="hero"><h1>Your professional network</h1><p>Find colleagues by field, title and what they are open to. Send a connection request with a short note.</p></div>
+ <div class="card" style="background:var(--mint);border-color:var(--teal2)"><h3>Introductions</h3><p class="small muted">People who share your interests, from any field. Say hello and mix and match.</p><div class="grid2" id="intros"></div></div>
+ <div class="card"><div class="grid2" style="grid-template-columns:2fr 1fr 1fr;gap:12px"><div><label class="small" style="font-weight:700">Search</label><input id="nQ" placeholder="Name, city or skill"></div><div><label class="small" style="font-weight:700">Profession</label><select id="nProf"></select></div><div><label class="small" style="font-weight:700">Location</label><input id="nLoc" placeholder="City or state"></div></div>
+ <div style="margin-top:12px" id="nOpen"></div><div id="nInt"></div></div>
+ <p id="nCount" style="font-weight:700"></p><div class="grid2" id="people"></div>
+</section>
+
+<section class="view" id="v-events">
+ <div class="hero orange"><h1>Talks and gatherings</h1><p>Free talks, introductions, and gatherings at members' homes and at public venues. Mix and match: you do not have to be in the same field. A therapist is welcome at an AI event, and an engineer at a psychology talk.</p></div>
+ <div class="cols"><div>
+  <div class="card"><input id="eQ" placeholder="Search by topic, city or interest"><div style="margin-top:12px" id="eChips"></div></div>
+  <div id="evList"></div></div>
+ <div>
+  <div class="card"><h3>Host a gathering</h3><form id="eForm"><input id="eT" required placeholder="Name, e.g. Sunday brunch for all fields"><select id="eK" style="margin-top:8px"><option value="home">At my home</option><option value="venue">At a public venue</option><option value="talk">Free talk</option></select><input id="eC" required placeholder="City" style="margin-top:8px"><input id="eD" type="date" required style="margin-top:8px"><label class="small" style="display:block;margin-top:8px"><input type="checkbox" checked style="width:auto"> Open to all fields</label><button class="btn fill" style="margin-top:10px;width:100%">List my gathering</button><p class="small muted" id="eMsg">Home gatherings share the address only after you accept an RSVP.</p></form></div>
+  <div class="card"><h3>Your RSVPs</h3><div id="myRsvp" class="small muted">Nothing yet.</div></div>
+ </div></div>
+</section>
+
+<section class="view" id="v-jobs">
+ <div class="hero purple"><h1>Opportunities</h1><p>Roles, mentoring, collaborations and job leads shared by members. Posting is included in your plan.</p></div>
+ <div class="cols"><div><div id="jchips"></div><div id="jobs"></div></div>
+ <div><div class="card"><h3>Post an opportunity</h3><form id="jForm"><input id="jT" required placeholder="Title, e.g. Site supervisor wanted"><select id="jK" style="margin-top:8px"><option>Hiring</option><option>Mentoring</option><option>Collaboration</option><option>Job lead</option></select><input id="jC" required placeholder="Company or city" style="margin-top:8px"><button class="btn fill" style="margin-top:10px;width:100%">Post opportunity</button><p class="small muted" id="jMsg"></p></form></div></div></div>
+</section>
+
+<section class="view" id="v-groups">
+ <div class="hero green"><h1>Profession groups</h1><p>Groups for every field and stage of career, from students to the retired.</p></div>
+ <div class="grid2" id="groups"></div>
+</section>
+
+<section class="view" id="v-messages">
+ <div class="hero"><h1>Messages</h1><p>Private conversations with your connections.</p></div>
+ <div class="inbox"><div id="threads" style="border-right:1px solid var(--line)"></div><div style="display:flex;flex-direction:column"><div style="padding:13px 16px;border-bottom:1px solid var(--line);font-weight:700" id="convH">Select a conversation</div><div class="msgs" id="msgs"></div><form class="send" id="sendForm"><input id="sendIn" placeholder="Write a message" autocomplete="off"><button class="btn fill">Send</button></form></div></div>
+</section>
+
+<section class="view" id="v-account">
+ <div class="hero navy"><h1>Your profile and plan</h1><p>Your title, what you are open to, and your Belongin Professional plan.</p></div>
+ <div class="cols"><div><div class="card"><h3>Profile</h3><label class="small" style="font-weight:700">Name</label><input id="aName"><label class="small" style="font-weight:700;display:block;margin-top:10px">Profession or title</label><select id="aSel"></select><label class="small" style="font-weight:700;display:block;margin-top:10px">Headline</label><input id="aHead" placeholder="e.g. Clinical social worker helping teams build resilience"><label class="small" style="font-weight:700;display:block;margin-top:10px">Your interests (used for introductions)</label><div id="aInt"></div><button class="btn fill" id="aSave" style="margin-top:12px">Save profile</button> <span class="small muted" id="aMsg"></span></div></div>
+ <div><div class="card" style="background:var(--mint);border-color:var(--teal2)"><span class="small" style="font-weight:700;letter-spacing:.1em;color:#07514d">YOUR PLAN</span><h3 style="margin-top:6px">Belongin Professional</h3><p class="muted small">A separate paid plan for professionals. It does not include or replace Free, Standard or Premium.</p><div class="sep"></div><b style="font-size:26px">$34.99</b> <span class="muted">a month, 12 months</span><p class="small muted">Illustrative price. Preview only; no payment is taken.</p></div></div></div>
+</section>
+</main></div>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STATUS=["Seeking a new role","Retired","Student","Career changer"];
+const PROF=["Construction","Psychology","Social work","Engineering","Medical","Nursing","Education","Law","Business","Finance","Tech and IT","Science and research","Arts and design","Writing and media","Skilled trades","Nonprofit","Hospitality","Government"];
+const COL=["#2D46C8","#E8508A","#6A4DE0","#C96F00","#0FA38F","#4A62D4"];
+const P=[
+ {id:"p1",n:"Marcus Hale",t:"Site supervisor",f:"Construction",c:"Boston, MA",open:["Mentoring","Collaborating"],b:"20 years in commercial builds. Happy to mentor people entering the trades."},
+ {id:"p2",n:"Dr. Anika Rao",t:"Clinical psychologist",f:"Psychology",c:"Cambridge, MA",open:["Collaborating","Peer support"],b:"Research and practice in workplace wellbeing."},
+ {id:"p3",n:"Tomas Reyes",t:"Licensed social worker",f:"Social work",c:"Boston, MA",open:["Seeking a new role"],b:"Hospital and community case management. Looking for a program lead role."},
+ {id:"p4",n:"Priya Nair",t:"Structural engineer",f:"Engineering",c:"Portland, OR",open:["Mentoring","Job leads"],b:"Bridges, retrofits and a love of clear drawings."},
+ {id:"p5",n:"Helen Brooks",t:"Retired nurse practitioner",f:"Nursing",c:"Boston, MA",open:["Retired","Mentoring"],b:"Retired after 35 years. Still glad to talk shop and mentor."},
+ {id:"p6",n:"Jordan Lee",t:"Product designer",f:"Arts and design",c:"Glasgow, UK",open:["Collaborating","Job leads"],b:"Designing tools that people can actually use."},
+ {id:"p7",n:"Samira Khan",t:"Physician assistant",f:"Medical",c:"Cambridge, MA",open:["Peer support","Networking"],b:"Primary care. Interested in how clinicians stay connected."},
+ {id:"p8",n:"Diego Alvarez",t:"Electrician",f:"Skilled trades",c:"Boston, MA",open:["Hiring","Mentoring"],b:"Run a small crew and always looking for apprentices."},
+ {id:"p9",n:"Lena Fischer",t:"Teacher",f:"Education",c:"Portland, OR",open:["Career changer","Collaborating"],b:"Moving from classroom teaching into learning design."},
+ {id:"p10",n:"Owen Park",t:"Computer science student",f:"Tech and IT",c:"Cambridge, MA",open:["Student","Job leads"],b:"Graduating in May. Looking for first-job advice."}
+];
+const INTS=["AI & tech","Cooking","Hiking","Chess","Film","Live music","Gardening","Photography","Birdwatching","Baking","Running","Board games","Fishing","Reading","Video games","Travel","Yoga","Dogs and pets","Volunteering","Coffee","Podcasts","Karaoke"];
+const PI={p1:["Hiking","Cooking","Fishing"],p2:["Chess","Film","AI & tech"],p3:["Live music","Gardening","Volunteering"],p4:["Hiking","Photography","AI & tech"],p5:["Birdwatching","Baking","Gardening"],p6:["Live music","Film","AI & tech"],p7:["Cooking","Running","Yoga"],p8:["Board games","Fishing","Dogs and pets"],p9:["Reading","AI & tech","Travel"],p10:["Chess","Video games","AI & tech"]};
+P.forEach(p=>p.int=PI[p.id]);
+const dayoff=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const EV=[
+ {id:"t1",kind:"talk",t:"AI for every profession",host:"Panel of members, free online talk",where:"Online",d:8,tags:["AI & tech"],note:"A plain-language talk. Therapists, builders, teachers and engineers all welcome."},
+ {id:"h1",kind:"home",t:"Supper at Helen's",host:"Hosted at Helen Brooks's home",where:"Boston, MA",d:11,tags:["Cooking","Baking"],note:"Eight seats. Bring something to share. Address shared once your RSVP is accepted."},
+ {id:"v1",kind:"venue",t:"Coffee hour: builders, therapists and techies",host:"Riverside Café",where:"Portland, OR",d:19,tags:["Coffee"],note:"A relaxed mix of fields. Come as you are."},
+ {id:"t2",kind:"talk",t:"Staying connected when work gets busy",host:"Dr. Anika Rao, free online talk",where:"Online",d:15,tags:["Podcasts","Volunteering"],note:"Short talk, then open conversation."},
+ {id:"h2",kind:"home",t:"Fire pit and board games",host:"Hosted at Diego Alvarez's home",where:"Boston, MA",d:25,tags:["Board games","Chess"],note:"Backyard evening for any field. Dogs on site."},
+ {id:"t3",kind:"talk",t:"From classroom to learning design",host:"Lena Fischer, free talk",where:"Online",d:22,tags:["Reading","Travel"],note:"Open to anyone curious about changing careers."},
+ {id:"v2",kind:"venue",t:"Career change mixer",host:"Co-working space",where:"Cambridge, MA",d:33,tags:["Podcasts"],note:"Meet people who have changed fields, or want to."},
+ {id:"v3",kind:"venue",t:"Walk and talk: AI, ethics and everyone",host:"Charles River Esplanade",where:"Boston, MA",d:40,tags:["AI & tech","Running"],note:"A walking meetup. All fields, all stages."}
+];
+EV.forEach(e=>e.date=dayoff(e.d));
+let POSTS=[
+ {a:"p1",type:"Opportunity",t:"Mentoring open for people starting in construction. Coffee and a site walk-through are on me.",likes:12},
+ {a:"p2",type:"Question",t:"How do you protect time to connect with colleagues during a busy quarter? Curious what works.",likes:9},
+ {a:"p3",type:"Update",t:"I am open to a new role leading a community health program. Introductions welcome.",likes:21},
+ {a:"p8",type:"Opportunity",t:"Hiring an apprentice electrician for spring. No experience needed, just curiosity.",likes:15},
+ {a:"p5",type:"Update",t:"Retired, and I miss the hallway chats most. Glad this is a place to keep them going.",likes:33},
+ {a:"p4",type:"Event",t:"Engineers and builders coffee hour next month in Portland. Everyone in the field is welcome.",likes:7}
+];
+let OPPS=[
+ {t:"Site supervisor wanted",k:"Hiring",c:"Harbor Builders, Boston",by:"p1"},
+ {t:"Peer mentoring for new clinicians",k:"Mentoring",c:"Cambridge, MA",by:"p7"},
+ {t:"Learning design collaboration",k:"Collaboration",c:"Remote",by:"p9"},
+ {t:"Apprentice electrician",k:"Hiring",c:"Boston crew",by:"p8"},
+ {t:"Program lead lead: community health",k:"Job lead",c:"Boston, MA",by:"p3"}
+];
+let GROUPS=[["Construction and trades",412],["Psychology and mental health",388],["Social work",301],["Engineering",526],["Medical and nursing",640],["Seeking a new role",905],["Retired and still connected",274],["Students and new graduates",350],["Career changers",233],["Nonprofit leaders",190]];
+let THREADS=[{id:"p1",msgs:[{f:"t",t:"Thanks for connecting, Jess. Happy to chat about the mentoring offer."}],unread:true},{id:"p7",msgs:[{f:"t",t:"Saw your post. Would you like to swap notes on staying connected?"}],unread:true}];
+const me={name:"Jess Morgan",title:"",head:"",open:new Set(["Collaborating"]),int:new Set(["AI & tech","Cooking"]),rsvp:new Set(),conn:new Set(),likes:new Set(),joined:new Set()};
+const S={nInt:new Set(),ek:"All",eq:"",view:"home",ff:"All fields",nOpen:new Set(),jk:"All",cur:null};
+const titleOpts=()=>`<option value="">Choose one</option><optgroup label="Profession">${PROF.map(x=>`<option>${x}</option>`).join("")}</optgroup><optgroup label="Or tell people where you are">${STATUS.map(x=>`<option>${x}</option>`).join("")}</optgroup>`;
+$("gSel").innerHTML=titleOpts();$("aSel").innerHTML=titleOpts();
+const col=id=>COL[(+String(id).replace(/\D/g,""))%COL.length],ini=n=>n.replace("Dr. ","").split(" ").map(x=>x[0]).slice(0,2).join("");
+const byId=id=>P.find(p=>p.id===id);
+
+$("gGo").onclick=()=>{const v=$("gSel").value;if(!v){$("gErr").textContent="Choose your profession or title to continue.";$("gSel").focus();return}
+ me.title=v;me.name=$("gName").value.trim()||"Jess Morgan";$("gate").style.display="none";$("aName").value=me.name;$("aSel").value=v;draw()};
+$("gSel").onchange=()=>$("gErr").textContent="";
+
+const IC={home:"#0B7A75",network:"#FF9F43",events:"#E8508A",jobs:"#6A4DE0",groups:"#0FA38F",messages:"#2D46C8",account:"#1A1D3A"};
+const NAV=[["home","Home"],["network","Network"],["events","Talks & gatherings"],["jobs","Opportunities"],["groups","Groups"],["messages","Messages"],["account","Profile & plan"]];
+function go(v){S.view=v;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));drawRail()}
+function drawRail(){const u=THREADS.filter(t=>t.unread).length;$("rail").innerHTML=NAV.map(([k,l])=>`<button class="${S.view===k?"on":""}" onclick="go('${k}')"><span class="ic" style="background:${IC[k]}"></span>${l}${k==="messages"&&u?`<span class="n">${u}</span>`:""}</button>`).join("")}
+
+function chipRow(el,items,cur,fn){$(el).innerHTML=items.map(x=>`<button class="chip ${cur===x?"on":""}" data-v="${esc(x)}">${esc(x)}</button>`).join("");$(el).onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset.v)}}
+function drawProf(){const t=me.title||"Choose your title";$("profCard").innerHTML=`<div class="cover"></div><div class="body"><div class="av" style="background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:800">${esc(ini(me.name))}</div><h3 style="margin:8px 0 2px">${esc(me.name)}</h3><div class="small muted">${esc(t)}</div><div class="small" style="margin:6px 0 10px">${esc(me.head||"Add a headline in Profile & plan")}</div><div>${[...me.open].map(o=>`<span class="tag gold">${esc(o)}</span>`).join("")}</div><div class="stat"><span>Connection requests</span><b>${me.conn.size}</b></div><div class="stat"><span>Going to</span><b>${me.rsvp.size}</b></div><div class="stat"><span>Groups</span><b>${me.joined.size}</b></div></div>`}
+function drawHome(){drawProf();
+ const q=$("homeQ").value.trim().toLowerCase();
+ chipRow("fchips",["All fields",...PROF.slice(0,7)],S.ff,v=>{S.ff=v;drawHome()});
+ const list=POSTS.filter(x=>{const a=byId(x.a)||{n:me.name,f:me.title,t:me.title};return(S.ff==="All fields"||a.f===S.ff)&&(!q||(x.t+a.n+a.f).toLowerCase().includes(q))});
+ $("feed").innerHTML=list.map((x,i)=>{const a=x.a==="me"?{n:me.name,t:me.head||me.title,f:me.title,id:"p0"}:byId(x.a);const k=x.a+i;
+  return`<div class="card post"><div class="hd"><div class="av" style="background:${col(a.id)}">${esc(ini(a.n))}</div><div><b>${esc(a.n)}</b><div class="small muted">${esc(a.t===a.f?a.f:a.t+" · "+a.f)}</div></div><span class="tag ${x.type==="Opportunity"?"gold":x.type==="Question"?"rose":""}" style="margin-left:auto">${esc(x.type)}</span></div><p>${esc(x.t)}</p><div class="acts"><button data-l="${i}" class="${me.likes.has(x.t)?"on":""}">Helpful · ${x.likes+(me.likes.has(x.t)?1:0)}</button><button data-m="${x.a}">Message</button></div></div>`}).join("")||`<div class="card muted">No posts in this field yet. Share the first one!</div>`;
+ $("feed").querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const t=list[+b.dataset.l].t;me.likes.has(t)?me.likes.delete(t):me.likes.add(t);drawHome()});
+ $("feed").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{if(b.dataset.m!=="me")openThread(b.dataset.m,true)});
+ const OT=["Seeking a new role","Mentoring","Collaborating","Hiring","Job leads","Peer support","Networking"];
+ $("openTo").innerHTML=OT.map(o=>`<div class="toggle"><span>${o}</span><button class="sw ${me.open.has(o)?"on":""}" data-o="${o}" aria-label="${o}"></button></div>`).join("");
+ $("openTo").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{me.open.has(b.dataset.o)?me.open.delete(b.dataset.o):me.open.add(b.dataset.o);drawHome()});
+ $("suggest").innerHTML=[...P].sort((a,b)=>shared(b).length-shared(a).length).slice(0,4).map(p=>`<div class="person" style="margin-bottom:12px"><div class="av" style="background:${col(p.id)};width:40px;height:40px;font-size:15px">${ini(p.n)}</div><div style="flex:1"><b>${esc(p.n)}</b><div class="small muted">${esc(p.t)}</div><button class="btn sm" data-c="${p.id}" style="margin-top:4px">${me.conn.has(p.id)?"Requested":"Connect"}</button></div></div>`).join("");
+ $("suggest").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{me.conn.has(b.dataset.c)?me.conn.delete(b.dataset.c):me.conn.add(b.dataset.c);drawHome();drawNet()});
+ $("sideEv").innerHTML=[["Builders and engineers coffee hour","Portland, OR"],["Career change: first 90 days","Online"],["Retired and still connected","Boston, MA"]].map(e=>`<div style="margin-bottom:10px"><b class="small">${e[0]}</b><div class="small muted">${e[1]}</div></div>`).join("")}
+$("pGo").onclick=()=>{const v=$("pText").value.trim();if(!v){$("pMsg").textContent="Write something to share.";return}POSTS.unshift({a:"me",type:$("pType").value,t:v,likes:0});$("pText").value="";$("pMsg").textContent="Posted.";drawHome()};
+$("homeQ").oninput=drawHome;
+
+function drawNet(){
+ $("nProf").innerHTML=`<option value="">Any profession or status</option><optgroup label="Profession">${PROF.map(x=>`<option>${x}</option>`).join("")}</optgroup><optgroup label="Status">${STATUS.map(x=>`<option>${x}</option>`).join("")}</optgroup>`.replace(/^/,"");
+}
+function netFilter(){
+ const q=$("nQ").value.trim().toLowerCase(),f=$("nProf").value,l=$("nLoc").value.trim().toLowerCase();
+ const rs=P.filter(p=>(!q||(p.n+p.t+p.b+p.c).toLowerCase().includes(q))&&(!f||p.f===f||p.open.includes(f))&&(!l||p.c.toLowerCase().includes(l))&&[...S.nOpen].every(o=>p.open.includes(o))&&[...S.nInt].every(i=>p.int.includes(i)));
+ $("nCount").textContent=`${rs.length} ${rs.length===1?"colleague":"colleagues"}`;
+ $("people").innerHTML=rs.map(p=>`<div class="card"><div class="person"><div class="av" style="background:${col(p.id)}">${ini(p.n)}</div><div style="flex:1"><b>${esc(p.n)}</b><div class="small muted">${esc(p.t)} · ${esc(p.c)}</div></div></div><p class="small">${esc(p.b)}</p><div><span class="tag">${esc(p.f)}</span>${p.open.map(o=>`<span class="tag gold">${esc(o)}</span>`).join("")}</div><div>${p.int.map(i=>`<span class="tag" style="background:${me.int.has(i)?"var(--gold)":"#EEF1EF"};color:var(--ink)">${esc(i)}</span>`).join("")}</div><button class="btn sm fill" data-c="${p.id}">${me.conn.has(p.id)?"Requested":"Connect"}</button> <button class="btn sm" data-m="${p.id}">Message</button></div>`).join("")||`<div class="card muted">No colleagues match yet. Try fewer filters.</div>`;
+ $("people").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{me.conn.has(b.dataset.c)?me.conn.delete(b.dataset.c):me.conn.add(b.dataset.c);netFilter();drawHome()});
+ $("people").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>openThread(b.dataset.m,true))}
+function chipMulti(el,items,set,fn){$(el).innerHTML=`<span class="small" style="font-weight:700">Interests: </span>`+items.map(o=>`<button class="chip ${set.has(o)?"on":""}" data-v="${esc(o)}">${esc(o)}</button>`).join("");$(el).onclick=e=>{const b=e.target.closest("button");if(!b)return;set.has(b.dataset.v)?set.delete(b.dataset.v):set.add(b.dataset.v);fn()}}
+const shared=p=>p.int.filter(i=>me.int.has(i));
+function drawNInt(){chipMulti("nInt",INTS.slice(0,14),S.nInt,()=>{netFilter();drawNInt()})}
+function drawIntros(){const r=P.map(p=>({p,s:shared(p)})).filter(x=>x.s.length).sort((a,b)=>b.s.length-a.s.length).slice(0,4);
+ $("intros").innerHTML=r.map(({p,s})=>`<div class="card" style="margin:0"><div class="person"><div class="av" style="background:${col(p.id)}">${ini(p.n)}</div><div><b>${esc(p.n)}</b><div class="small muted">${esc(p.t)} · ${esc(p.f)}</div></div></div><p class="small" style="margin:10px 0">You both like ${s.map(esc).join(" and ")}.</p><button class="btn sm fill" data-i="${p.id}">Say hello</button></div>`).join("")||`<p class="muted small">Add interests in Profile &amp; plan to see introductions.</p>`;
+ $("intros").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>openThread(b.dataset.i,true))}
+function drawNetOpen(){const OT=["Seeking a new role","Mentoring","Collaborating","Hiring","Job leads","Peer support","Retired"];$("nOpen").innerHTML=`<span class="small" style="font-weight:700">Open to: </span>`+OT.map(o=>`<button class="chip ${S.nOpen.has(o)?"on":""}" data-v="${o}">${o}</button>`).join("");$("nOpen").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.nOpen.has(b.dataset.v)?S.nOpen.delete(b.dataset.v):S.nOpen.add(b.dataset.v);drawNetOpen();netFilter()}}
+
+["nQ","nLoc"].forEach(i=>$(i).oninput=netFilter);$("nProf").onchange=netFilter;
+
+function drawJobs(){chipRow("jchips",["All","Hiring","Mentoring","Collaboration","Job lead"],S.jk,v=>{S.jk=v;drawJobs()});
+ $("jobs").innerHTML=OPPS.filter(o=>S.jk==="All"||o.k===S.jk).map(o=>{const a=byId(o.by)||{n:me.name,t:me.title};return`<div class="card"><span class="tag gold">${esc(o.k)}</span><h3>${esc(o.t)}</h3><div class="muted small">${esc(o.c)} · posted by ${esc(a.n)}</div><p style="margin:12px 0 0"><button class="btn sm fill">I'm interested</button></p></div>`}).join("")}
+$("jForm").onsubmit=e=>{e.preventDefault();OPPS.unshift({t:$("jT").value.trim(),k:$("jK").value,c:$("jC").value.trim(),by:"me"});$("jMsg").textContent="Posted to Opportunities.";$("jForm").reset();drawJobs()};
+
+function drawGroups(){$("groups").innerHTML=GROUPS.map(([n,c])=>`<div class="card"><h3>${esc(n)}</h3><p class="muted small">${c+(me.joined.has(n)?1:0)} members</p><button class="btn sm ${me.joined.has(n)?"gold":"fill"}" data-g="${esc(n)}">${me.joined.has(n)?"Joined ✓":"Join group"}</button></div>`).join("");
+ $("groups").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{me.joined.has(b.dataset.g)?me.joined.delete(b.dataset.g):me.joined.add(b.dataset.g);drawGroups()})}
+
+function drawThreads(){$("threads").innerHTML=THREADS.map(t=>{const p=byId(t.id),l=t.msgs[t.msgs.length-1];return`<div class="th ${S.cur===t.id?"on":""}" data-t="${t.id}"><b style="${t.unread?"color:var(--teal)":""}">${esc(p.n)}</b><small>${esc(l?l.t:"Say hello")}</small></div>`}).join("");$("threads").querySelectorAll("[data-t]").forEach(e=>e.onclick=()=>openThread(e.dataset.t));drawRail()}
+function openThread(id,nav){if(!THREADS.find(t=>t.id===id))THREADS.unshift({id,msgs:[]});S.cur=id;const t=THREADS.find(x=>x.id===id);t.unread=false;if(nav)go("messages");drawThreads();const p=byId(id);$("convH").textContent=p.n+" · "+p.t;$("msgs").innerHTML=t.msgs.map(m=>`<div class="m ${m.f==="m"?"me":""}">${esc(m.t)}</div>`).join("")||`<p class="muted">Start with a short note about why you want to connect.</p>`;$("msgs").scrollTop=1e5}
+$("sendForm").onsubmit=e=>{e.preventDefault();const v=$("sendIn").value.trim();if(!v||!S.cur)return;THREADS.find(t=>t.id===S.cur).msgs.push({f:"m",t:v});$("sendIn").value="";openThread(S.cur)};
+
+$("aSave").onclick=()=>{if(!$("aSel").value){$("aMsg").textContent="Choose a profession or title.";return}me.name=$("aName").value.trim()||me.name;me.title=$("aSel").value;me.head=$("aHead").value;$("aMsg").textContent="Saved (preview).";drawHome()};
+const KINDS=["All","Free talks","At members' homes","At venues"],KM={"Free talks":"talk","At members' homes":"home","At venues":"venue"};
+const KL={talk:"Free talk",home:"At a member's home",venue:"At a venue"},KC={talk:"",home:"gold",venue:"rose"};
+function drawEvents(){chipRow("eChips",KINDS,S.ek,v=>{S.ek=v;drawEvents()});
+ const q=$("eQ").value.trim().toLowerCase();
+ const list=EV.filter(e=>(S.ek==="All"||e.kind===KM[S.ek])&&(!q||(e.t+e.where+e.tags.join(" ")+e.note+e.host).toLowerCase().includes(q))).sort((a,b)=>a.date-b.date);
+ $("evList").innerHTML=list.map(e=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><span class="tag ${KC[e.kind]}">${KL[e.kind]}</span><span class="tag">Open to all fields</span>${e.kind==="talk"?'<span class="tag gold">Free</span>':""}</span><b class="small">${e.date.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}</b></div><h3 style="margin-top:8px">${esc(e.t)}</h3><div class="small muted">${esc(e.host)} · ${esc(e.where)}</div><p class="small">${esc(e.note)}</p><div>${e.tags.map(t=>`<span class="tag" style="background:${me.int.has(t)?"var(--gold)":"#EEF1EF"};color:var(--ink)">${esc(t)}</span>`).join("")}</div><button class="btn sm ${me.rsvp.has(e.id)?"gold":"fill"}" data-e="${e.id}">${me.rsvp.has(e.id)?"You're going ✓":e.kind==="home"?"Request a seat":"I'm going"}</button></div>`).join("")||`<div class="card muted">Nothing matches yet. Try another search, or host a gathering!</div>`;
+ $("evList").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{me.rsvp.has(b.dataset.e)?me.rsvp.delete(b.dataset.e):me.rsvp.add(b.dataset.e);drawEvents()});
+ drawProf();const mine=EV.filter(e=>me.rsvp.has(e.id));$("myRsvp").innerHTML=mine.length?mine.map(e=>`<div style="margin-bottom:8px"><b>${esc(e.t)}</b><br>${e.date.toLocaleDateString("en-US",{month:"short",day:"numeric"})} · ${esc(e.where)}</div>`).join(""):"Nothing yet."}
+$("eQ").oninput=drawEvents;
+$("eForm").onsubmit=e=>{e.preventDefault();const [y,m,d]=$("eD").value.split("-").map(Number);EV.unshift({id:"u"+Date.now(),kind:$("eK").value,t:$("eT").value.trim(),host:"Hosted by you",where:$("eC").value.trim(),d:0,date:new Date(y,m-1,d),tags:[...me.int].slice(0,2),note:"Open to all fields. Details shared with people you accept."});$("eMsg").textContent="Listed (preview).";$("eForm").reset();drawEvents()};
+function drawAcct(){chipMulti("aInt",INTS,me.int,()=>{drawAcct();drawIntros();drawEvents();netFilter();drawHome()});$("aInt").firstChild.remove?.()}
+function draw(){drawEvents();drawIntros();drawAcct();drawHome();drawNet();drawNetOpen();netFilter();drawJobs();drawGroups();drawThreads()}
+drawNet();drawNetOpen();drawNInt();drawIntros();drawEvents();drawAcct();netFilter();drawJobs();drawGroups();drawThreads();drawHome();go("home");
+</script></body></html>

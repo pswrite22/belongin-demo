@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belongin · You belong.</title>
+<style>
+:root{--blue:#2D46C8;--navy:#1A1D3A;--orange:#FF9F43;--light:#F2F4EE;--muted:#555A78;--soft:#E4E8F7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--light);color:var(--navy);line-height:1.5}
+h1,h2,h3{margin:0 0 .4em;line-height:1.1}a{color:inherit}
+header{position:sticky;top:0;z-index:50;background:var(--light);border-bottom:2px solid var(--navy)}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;cursor:pointer}
+.dots{position:relative;width:34px;height:22px}.dots i{position:absolute;top:0;width:22px;height:22px;border-radius:50%}.dots i:first-child{left:0;background:var(--blue)}.dots i:last-child{left:12px;background:var(--orange);opacity:.95}
+nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+nav button{border:0;background:none;font:inherit;font-weight:700;padding:8px 14px;border-radius:99px;cursor:pointer;color:var(--navy);position:relative}
+nav button.on{background:var(--navy);color:#fff}
+.badge{background:var(--orange);color:var(--navy);border-radius:99px;font-size:11px;padding:1px 6px;margin-left:4px}
+.avatar{width:38px;height:38px;border-radius:50%;border:2px solid var(--navy);background:#d5ead8;display:grid;place-items:center;font-weight:800}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+.view{display:none}.view.on{display:block}
+.btn{font:inherit;font-weight:700;border-radius:99px;border:2px solid var(--navy);background:#fff;padding:9px 18px;cursor:pointer;color:var(--navy)}
+.btn.dark{background:var(--navy);color:#fff}.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}.btn.org{background:var(--orange)}
+.btn.sm{padding:5px 12px;font-size:14px}
+.card{background:#fff;border:2px solid var(--navy);border-radius:18px;padding:20px}
+.card.dk{background:var(--navy);color:#fff}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.muted{color:var(--muted)}.dk .muted{color:#c9cdee}
+.hero{padding:40px 0 20px}
+.hero h1{font-size:clamp(72px,17vw,190px);letter-spacing:-.04em;line-height:.9}.hero h1 span{color:var(--orange)}
+.hero p.lead{font-size:clamp(18px,2.4vw,26px);max-width:760px}
+.chip{display:inline-block;border:2px solid var(--navy);border-radius:99px;padding:6px 14px;background:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;margin:0 6px 8px 0;color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff}.chip.tag{cursor:default;padding:3px 10px;font-size:12px;border-width:1.5px}.chip.hit{background:var(--orange);border-color:var(--orange)}
+label.l{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+input,select,textarea{font:inherit;width:100%;border:2px solid var(--navy);border-radius:12px;padding:10px 12px;background:#fff;color:var(--navy)}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 180px}
+.help{font-size:13px;color:var(--muted);margin:2px 0 0}
+.note{background:#F9CBA6;border-radius:12px;padding:14px 16px}
+.pill{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.person{display:flex;gap:14px}.pav{flex:0 0 52px;height:52px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:800;font-size:20px;border:2px solid var(--navy)}
+.evt{background:var(--navy);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+.who{background:#fff;color:var(--navy);display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;margin:0 6px 6px 0}
+.feat .who{border:2px solid var(--navy)}.feat{background:var(--orange);color:var(--navy);border:2px solid var(--navy);border-radius:18px;padding:22px;margin-bottom:26px}
+.sub{background:#fff;color:var(--navy);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h2.big{font-size:clamp(34px,5vw,54px)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal .h{font-size:12px;font-weight:800}
+.cal .d{background:var(--light);border-radius:10px;min-height:64px;padding:6px;font-size:13px;font-weight:700}.cal .d.o{opacity:.4}.cal .d.t span{background:var(--blue);color:#fff;border-radius:50%;padding:1px 6px}
+.cal .d small{display:block;background:var(--orange);border-radius:6px;padding:1px 4px;margin-top:3px;font-weight:700;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acc{border:2px solid var(--navy);border-radius:16px;margin-bottom:12px;background:#fff;overflow:hidden}
+.acc>button{width:100%;display:flex;justify-content:space-between;border:0;background:#fff;font:inherit;font-weight:800;font-size:18px;padding:16px 18px;cursor:pointer;color:var(--navy)}
+.acc.on>button{background:var(--navy);color:#fff}.acc .body{display:none;padding:12px}.acc.on .body{display:block}
+.grp{background:var(--light);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.inbox{display:grid;grid-template-columns:300px 1fr;gap:0;border:2px solid var(--navy);border-radius:18px;overflow:hidden;background:#fff;min-height:480px}
+.threads{border-right:2px solid var(--navy)}.th{padding:14px 16px;cursor:pointer;border-bottom:1px solid #d6d9e8}.th.on{background:var(--soft)}.th.unread b{color:var(--blue)}
+.th small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv{display:flex;flex-direction:column}.msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:8px;max-height:380px;overflow:auto}
+.m{max-width:75%;padding:10px 14px;border-radius:16px;background:var(--light)}.m.me{align-self:flex-end;background:var(--blue);color:#fff}
+.send{display:flex;gap:8px;padding:12px;border-top:2px solid var(--navy)}
+@media(max-width:700px){.inbox{grid-template-columns:1fr}.threads{border-right:0;border-bottom:2px solid var(--navy)}}
+.plan{display:flex;flex-direction:column}.plan ul{padding-left:20px;flex:1}.price{font-size:38px;font-weight:800}
+footer{border-top:2px solid var(--navy);padding:18px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;max-width:none;font-size:14px}
+
+:root{--teal:#0FA38F;--purple:#6A4DE0;--pink:#E8508A;--yellow:#FFD166;--sky:#DDE4FF}
+.ban{position:relative;overflow:hidden;border-radius:26px;padding:30px 32px;margin-bottom:24px;color:#fff}
+.ban h1{margin:0 0 8px;position:relative;z-index:2}.ban p{position:relative;z-index:2;max-width:640px;margin:0;color:rgba(255,255,255,.92)!important;font-size:17px}
+.ban i{position:absolute;border-radius:50%;z-index:1}.ban .o1{width:260px;height:260px;right:-60px;top:-90px;background:var(--orange);opacity:.95}.ban .o2{width:190px;height:190px;right:90px;bottom:-110px;background:#fff;opacity:.18}
+.b-blue{background:var(--blue)}.b-orange{background:var(--orange);color:var(--navy)}.b-orange p{color:var(--navy)!important}.b-orange .o1{background:var(--blue)}.b-orange .o2{background:var(--pink);opacity:.5}
+.b-teal{background:var(--teal)}.b-teal .o1{background:var(--yellow)}.b-purple{background:var(--purple)}.b-purple .o1{background:var(--pink)}
+.b-navy{background:var(--navy)}.b-navy .o1{background:var(--blue)}.b-navy .o2{background:var(--orange);opacity:.85}
+#v-discover .card{border-top:7px solid var(--blue)}#v-events>.card{border-top:7px solid var(--orange)}#v-groups .card.dk{background:var(--teal);border-color:var(--navy);color:#fff}#v-groups .help{color:#fff!important}
+#v-discover .chip.on{background:var(--blue);border-color:var(--blue)}#v-discover .chip:hover{background:var(--sky)}#v-discover .chip.on:hover{background:var(--blue)}
+#results .card:nth-child(4n+1){border-top-color:var(--blue)}#results .card:nth-child(4n+2){border-top-color:var(--orange)}#results .card:nth-child(4n+3){border-top-color:var(--teal)}#results .card:nth-child(4n+4){border-top-color:var(--pink)}
+#results .card:nth-child(4n+1) .pav{background:var(--blue);color:#fff}#results .card:nth-child(4n+2) .pav{background:var(--orange)}#results .card:nth-child(4n+3) .pav{background:var(--teal);color:#fff}#results .card:nth-child(4n+4) .pav{background:var(--pink);color:#fff}
+.chip.tag.hit{background:var(--orange)}.btn.blue:hover{background:#1f35a8}.btn:hover{transform:translateY(-1px)}.btn{transition:.12s}
+.feat{background:linear-gradient(120deg,var(--orange),var(--yellow))}
+
+#v-events h2,#v-groups h2{color:var(--navy)}.evt h2{color:var(--navy)}.feat h2{color:var(--navy)}
+.cal .d.t span{background:var(--orange);color:var(--navy)}.cal .d{background:var(--sky)}.cal .d.o{background:var(--light)}.cal .d small{background:var(--blue);color:#fff}
+.acc:nth-child(5n+1).on>button{background:var(--blue)}.acc:nth-child(5n+2).on>button{background:var(--orange);color:var(--navy)}.acc:nth-child(5n+3).on>button{background:var(--teal)}.acc:nth-child(5n+4).on>button{background:var(--purple)}.acc:nth-child(5n+5).on>button{background:var(--pink)}
+.acc:nth-child(5n+1){border-left:8px solid var(--blue)}.acc:nth-child(5n+2){border-left:8px solid var(--orange)}.acc:nth-child(5n+3){border-left:8px solid var(--teal)}.acc:nth-child(5n+4){border-left:8px solid var(--purple)}.acc:nth-child(5n+5){border-left:8px solid var(--pink)}
+.grp{background:var(--sky)}
+.inbox{box-shadow:0 8px 0 var(--purple)}.th.on{background:#ECE7FF}.th.unread b{color:var(--purple)}.m{background:#ECE7FF}.m.me{background:var(--purple)}.send .btn.blue{background:var(--purple);border-color:var(--purple)}.badge{background:var(--pink);color:#fff}
+.plan{border-top:8px solid var(--blue)}.plan:nth-child(2){border-top-color:var(--orange)}.plan.dk{background:linear-gradient(160deg,var(--navy),#2b2f68);border-top-color:var(--pink)}.plan .price{color:var(--blue)}.plan:nth-child(2) .price{color:#E07B0F}.plan.dk .price{color:var(--yellow)}.plan .btn.blue:disabled{opacity:.7}
+#planNote{background:var(--sky);border-color:var(--blue)}
+
+body{overflow-x:hidden}
+.hero{position:relative;overflow:hidden;background:var(--blue);color:#fff;margin:-28px calc(50% - 50vw) 34px;padding:56px max(20px,calc(50vw - 530px)) 70px}
+.hero:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:var(--orange);right:-170px;top:-230px;z-index:0}
+.hero:after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:#4A62D4;right:-150px;bottom:-330px;z-index:0}
+.hero h1{font-size:clamp(60px,12vw,150px)}.hero>*{position:relative;z-index:2}.hero h1{color:#fff}.hero h1 span{color:var(--orange)}.hero p.lead{color:#E6EAFB}
+.hero .btn{margin:0 8px 8px 0;background:var(--orange);border-color:var(--orange);color:var(--navy)}.hero .btn+.btn{background:transparent;border-color:#fff;color:#fff}
+body.home header{background:var(--blue);border-bottom:0}body.home .logo{background:#fff;color:var(--navy);padding:7px 16px 7px 12px;border-radius:99px}body.home nav button{color:#fff}body.home nav button.on{background:#fff;color:var(--blue)}
+body.home .avatar{border-color:#fff}
+#v-home .grid.g3 .card{border-top:7px solid var(--blue)}#v-home .grid.g3 .card:nth-child(6n+2){border-top-color:var(--orange)}#v-home .grid.g3 .card:nth-child(6n+3){border-top-color:var(--teal)}#v-home .grid.g3 .card:nth-child(6n+4){border-top-color:var(--purple)}#v-home .grid.g3 .card:nth-child(6n+5){border-top-color:var(--pink)}#v-home .grid.g3 .card:nth-child(6n+6){border-top-color:var(--yellow)}
+#v-home .card.dk{background:var(--blue);border-color:var(--blue)}#v-home .card.dk .btn.org{background:var(--orange)}
+
+.evt,.feat{color:var(--navy)}
+.evt.s-up,.feat.s-up{background:#DCE5FF;border:2px solid var(--blue);border-left:12px solid var(--blue)}
+.feat.s-up{background:#C4D3FF}
+.evt.s-past{background:#FFF0C2;border:2px solid #D99A00;border-left:12px solid #F2B01E}
+.s-up .pill{color:#1F35A8}.s-past .pill{color:#7A4F00}
+.s-up .btn{background:var(--blue);border-color:var(--blue);color:#fff}.s-past .btn{background:#fff;border-color:#7A4F00;color:#4A3000}
+.evt .who,.feat .who{background:#fff;border:2px solid var(--navy)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}.legend span{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;background:#fff;border:2px solid var(--navy);border-radius:99px;padding:5px 14px}.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+#v-home .hero{min-height:calc(100vh - 62px);margin-bottom:0;padding-top:48px;padding-bottom:60px;display:flex;flex-direction:column;justify-content:center}
+.hero .welcome{margin:0 0 -6px;font-weight:700;font-size:18px;color:#E6EAFB;letter-spacing:.04em}
+.hero .lead{margin:6px 0 26px;font-size:clamp(20px,2.6vw,30px)}
+.hero .where{margin:0 0 12px;font-weight:800;font-size:20px;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}@media(min-width:1000px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{position:relative;overflow:hidden;text-align:left;font:inherit;background:#fff;color:var(--navy);border:0;border-radius:20px;padding:20px 18px;min-height:170px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;transition:transform .15s,box-shadow .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-6px) scale(1.03);box-shadow:0 14px 0 rgba(26,29,58,.25);outline:3px solid var(--orange)}
+.tile i{position:absolute;right:-30px;top:-30px;width:84px;height:84px;border-radius:50%;background:var(--orange)}
+.tile b{font-size:19px;position:relative}.tile span{font-size:14px;color:#3d4263;position:relative}
+.tile.t2 i{background:var(--pink)}.tile.t3 i{background:var(--teal)}.tile.t4 i{background:var(--purple)}.tile.t5 i{background:var(--yellow)}.tile.t6 i{background:#9DB1FF}.tile.t7 i{background:#7BD389}
+body.home footer{display:none}
+.procard{margin-top:18px;background:#E1F6EF;border:2px solid #0FA38F;border-left:12px solid #0FA38F}</style></head><body>
+<header><div class="nav">
+<div class="logo" onclick="go('home')"><span class="dots"><i></i><i></i></span>Belongin</div>
+<nav id="nav"></nav></div></header>
+<main>
+
+<section class="view" id="v-home">
+ <div class="hero">
+  <p class="welcome">Welcome back, Jess</p>
+  <h1>You <span>belong.</span></h1>
+  <p class="lead">Find your people through what you love.</p>
+  <p class="where">Where to?</p>
+  <div class="tiles">
+   <button class="tile t1" data-go="discover" data-look="friends"><i></i><b>Make a friend</b><span>Meet people who share your interests</span></button>
+   <button class="tile t2" data-go="discover" data-look="dating"><i></i><b>Find a date</b><span>Start with what you both love</span></button>
+   <button class="tile t3" data-go="discover" data-look="band"><i></i><b>Music &amp; bands</b><span>Bandmates, jam partners, gig buddies</span></button>
+   <button class="tile t4" data-go="events"><i></i><b>Events</b><span>Were you there? Are you going?</span></button>
+   <button class="tile t5" data-go="groups"><i></i><b>Groups</b><span>Hobbies, interests and more</span></button>
+   <button class="tile t7" data-go="discover" data-look="pro"><i></i><b>Colleagues</b><span>Meet people in your profession</span></button>
+   <button class="tile t6" data-go="inbox"><i></i><b>Inbox</b><span id="tileInbox">Say hello to someone new</span></button>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-discover">
+ <div class="ban b-blue"><h1 style="font-size:clamp(38px,6vw,64px)">Search for your people</h1>
+ <p class="muted" style="max-width:720px">Search by hobby, interest, identity, location or event. People appear in identity searches only when they have chosen to show that part of themselves. Sample members shown for this preview.</p><i class="o1"></i><i class="o2"></i></div>
+ <div class="card" style="margin-top:18px">
+  <label class="l" style="margin-top:0">I'm looking for</label><div id="fLook"></div>
+  <div class="row">
+   <div><label class="l">Search</label><input id="fQ" placeholder="Try hiking, queer, Boston or jazz"></div>
+   <div><label class="l">Location</label><input id="fLoc" placeholder="City, state or country"></div>
+   <div><label class="l">Identity</label><select id="fId"></select></div>
+  </div>
+  <div class="row">
+   <div style="flex:0 1 200px"><label class="l">Events</label><select id="fEvMode"><option value="">Any event</option><option value="going">Going to</option><option value="went">Went to</option></select></div>
+   <div style="flex:3 1 280px"><label class="l">Which event</label><select id="fEv"></select></div>
+   <div style="flex:0 0 auto;align-self:end"><button class="btn" id="fClear">Clear</button></div>
+  </div>
+  <div id="boxSeek"><label class="l">Seeking</label><div id="fSeek"></div><p class="help">Intimacy preferences appear on a profile only when that person chooses to show them.</p></div>
+  <label class="l">Show people who match</label><div id="fMode"></div><p class="help">With "Any of my choices", people appear even when they share only one thing with your search. The closest matches come first.</p>
+  <div id="boxInt"><label class="l">Hobbies and interests (people who share the most rise to the top)</label><div id="fInt"></div></div>
+  <div id="boxBand" hidden><label class="l">Instruments and roles</label><div id="fRole"></div><label class="l">Styles of music</label><div id="fGenre"></div><label class="l">What you want to do</label><div id="fBGoal"></div></div>
+  <div id="boxPro" hidden><p class="help" style="margin-top:12px"><b>Professional edition.</b> Colleagues listed here chose their profession or title.</p><label class="l">Professions</label><div id="fProf"></div><label class="l">What you want from connections</label><div id="fPGoal"></div></div>
+ </div>
+ <p id="count" style="font-weight:800;margin:20px 0 10px"></p><div id="results" class="grid g2"></div>
+</section>
+
+<section class="view" id="v-events">
+ <div class="ban b-orange"><h1 style="font-size:clamp(38px,6vw,64px)">Were you there?<br>Are you going?</h1>
+ <p class="muted" style="max-width:700px">Meet on video or in person, and add both to your profile so others can see who will be there. Add the ones you have already been to, and find the people who shared the evening with you.</p><i class="o1"></i><i class="o2"></i></div>
+ <div class="legend"><span><i style="background:var(--blue)"></i>Upcoming events</span><span><i style="background:#F2B01E"></i>Past events</span></div>
+ <div id="feat"></div>
+ <div class="grid g2">
+  <div><h2>Coming up</h2><div id="up"></div></div>
+  <div><h2>Been there</h2><div id="past"></div></div>
+ </div>
+ <div class="card" style="margin-top:26px"><h2>Gatherings in every enrolled city</h2><p class="muted"><b>Don't see your city listed? Add an event!</b> Holiday parties, supper clubs, jam nights, tennis mixers and more. Events are reviewed before they appear to everyone.</p>
+  <form id="addForm"><div class="row"><div><label class="l">Event name</label><input id="addName" required placeholder="Winter supper club"></div><div><label class="l">City</label><input id="addCity" required placeholder="Your city"></div></div>
+  <div class="row"><div><label class="l">Date</label><input id="addDate" type="date" required></div><div><label class="l">Where</label><select id="addType"><option>In person</option><option>Online</option></select></div></div>
+  <p><button class="btn blue">Add event</button> <span id="addMsg" class="help"></span></p></form></div>
+ <div class="card" style="margin-top:26px"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="calT" style="margin:0">Your calendar</h2><span><button class="btn sm" id="calP">‹</button> <button class="btn sm" id="calN">›</button></span></div>
+  <p id="calS" style="font-weight:700"></p><div class="cal" id="cal"></div>
+  <p class="note" id="calNote" style="margin-top:14px"></p></div>
+</section>
+
+<section class="view" id="v-groups">
+ <div class="ban b-teal"><h1 style="font-size:clamp(38px,6vw,64px)">Interest groups</h1>
+ <p class="muted" style="max-width:700px">Groups are pages built around one interest, made by members. Start a group about anything, then invite people or leave it open for requests to join.</p><i class="o1"></i><i class="o2"></i></div>
+ <div class="grid g2" style="grid-template-columns:1.6fr 1fr;align-items:start">
+  <div><h2>Browse by category</h2><div id="cats"></div></div>
+  <div class="card dk"><h2>Start a group</h2><p>Belongin files each new group under a category so others can find it.</p>
+   <form id="gForm"><label class="l">Group name</label><input id="gName" required placeholder="Short film makers of Boston"><p class="help" style="color:#c9cdee">Belongin picks the category from the name.</p>
+   <label class="l">Who can join</label><div id="gWho"><button type="button" class="chip on" data-v="open">Open to join requests</button><button type="button" class="chip" data-v="invite">Invite only</button></div>
+   <button class="btn org">Create group</button><p id="gMsg" style="margin-top:10px"></p></form></div>
+ </div>
+</section>
+
+<section class="view" id="v-inbox">
+ <div class="ban b-purple"><h1 style="font-size:clamp(38px,6vw,64px)">Inbox</h1>
+ <p class="muted">Messages with people you meet through interests, events and groups. Unlimited messaging is part of Standard; it is unlocked in this preview.</p><i class="o1"></i><i class="o2"></i></div>
+ <div class="inbox"><div class="threads" id="threads"></div>
+  <div class="conv"><div style="padding:14px 18px;border-bottom:2px solid var(--navy);font-weight:800" id="convH">Select a conversation</div>
+   <div class="msgs" id="msgs"></div>
+   <form class="send" id="sendForm"><input id="sendIn" placeholder="Write a message" autocomplete="off"><button class="btn blue">Send</button></form></div></div>
+</section>
+
+<section class="view" id="v-plans">
+ <div class="ban b-navy"><h1 style="font-size:clamp(38px,6vw,64px)">Plans and payment</h1>
+ <p class="muted" style="max-width:700px">Joining, searching and group membership are free. A subscription adds messaging and lets you start groups. Longer plans cost less per month and are billed up front.</p><i class="o1"></i><i class="o2"></i></div>
+ <label class="l">Plan length</label><div id="len" style="display:inline-flex;border:2px solid var(--navy);border-radius:99px;padding:4px;background:#fff"></div>
+ <div class="grid g3" style="margin-top:18px">
+  <div class="card plan"><h3>Free</h3><div class="price">$0</div><p class="muted">No card needed</p><ul><li>Create your profile</li><li>Search by interest, identity, location and event</li><li>Join groups and request to join</li><li>Add events to your calendar</li></ul><button class="btn blue" disabled>Included</button></div>
+  <div class="card plan"><h3>Standard</h3><div class="price" id="sP"></div><p class="muted" id="sB"></p><ul><li>Everything in Free</li><li>Unlimited messages</li><li>See who viewed your profile</li><li>Start interest groups and event groups</li><li>Invite people to your groups</li></ul><button class="btn blue" data-plan="Standard">Choose Standard</button></div>
+  <div class="card plan dk"><h3>Premium</h3><div class="price" id="pP"></div><p class="muted" id="pB"></p><ul><li>Everything in Standard</li><li>A profile boost every month</li><li>See when your messages are read</li><li>Priority placement in search</li><li>Browse privately</li></ul><button class="btn" data-plan="Premium">Choose Premium</button></div>
+ </div>
+
+ <div class="card procard" id="proCard"><span class="pill" style="color:#0a6b5d">Separate plan · for professionals</span>
+  <div class="row" style="align-items:center;margin-top:8px"><div style="flex:2 1 320px"><h2 style="margin:0 0 6px">Belongin Professional</h2><p class="muted" style="margin:0">A paid subscription made for professionals, including people seeking a new role and retirees who want to stay connected. It is not part of Free, Standard or Premium, and it is not included in them. Choose it on its own.</p>
+  <ul style="margin:10px 0 0;padding-left:20px"><li>Meet professional colleagues by field: construction, psychology, social work, engineering, medical and more</li><li>Networking, mentoring, collaboration, job leads and peer support</li><li>A professional profile with your title, or "Seeking a new role" or "Retired"</li><li>Profession groups and professional events</li></ul></div>
+  <div style="flex:1 1 220px"><div class="price" id="prP" style="color:#0a6b5d"></div><p class="muted" id="prB"></p><label class="l" for="prSel" style="margin-top:12px">Your profession or title (required)</label><select id="prSel"><option value="">Choose one</option></select><p class="help" id="prErr" style="color:#B3261E;font-weight:700"></p><button class="btn" style="background:#0FA38F;border-color:#0FA38F;color:#fff" id="prBtn">Choose Professional</button></div></div></div>
+ <div class="card" style="margin-top:18px" id="planNote">Pick Standard or Premium above to see your total. Joining and searching stay free either way.</div>
+</section>
+</main>
+<footer><b>Belongin · You belong.</b><span>Be kind. Everyone belongs here. Preview with sample members; nothing is sent or saved.</span> <span>pstanziani@yahoo.com</span></footer>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const addDays=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return d};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmt=d=>d.toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+const parse=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const INTERESTS=["Cooking","Hiking","Board games","Live music","Film","Video games","Climbing","Gardening","Sci-fi books","Cycling","Knitting","Photography","Running","Birdwatching","Baking","Tennis","Volleyball","Guitar","Drums","Songwriting","Veganism","AI & tech","Dining","Travel","Yoga","Dancing","Pickleball","Soccer","Swimming","Camping","Kayaking","Fishing","Painting","Pottery","Crafts","Reading","Writing","Podcasts","Trivia","Karaoke","Piano","Singing","Comedy","Theater","Anime","Chess","Coffee","Wine tasting","Craft beer","Dogs and pets","Volunteering","Language exchange","Meditation","Fitness"];
+const IDENT=["Asexual","Bi","Caregiver","Deaf or hard of hearing","Disabled","Gay","Lesbian","Neurodivergent","New in town","Nonbinary","Pan","Queer","Straight","Trans","Veteran"];
+
+const ROLES=["Drummer","Guitarist","Bassist","Vocalist","Keyboard or piano","Songwriter","Producer","DJ","Violin or strings","Horns or sax","Percussion","Banjo or folk","Other instrument"];
+const GENRES=["Rock","Indie","Pop","Jazz","Blues","Folk","Country","Hip-hop","R&B and soul","Classical","Electronic","Metal","Covers of anything"];
+const BGOAL=["Jam for fun","Join a cover band","Start an original band","Gig and perform","Write and record"];
+const PROF=["Seeking a new role","Retired","Student","Career changer","Construction","Psychology","Social work","Engineering","Medical","Nursing","Education","Law","Business","Finance","Tech and IT","Science and research","Arts and design","Writing and media","Skilled trades","Nonprofit","Hospitality","Government"];
+const PGOAL=["Networking","Mentoring","Collaborating","Job leads","Peer support"];
+const SEEK=["Friendship","Platonic (no sex)","Affection and cuddles (no sex)","Sex sometimes","Sex is important to me"];
+const LOOK=[["any","Anyone"],["friends","Friends"],["dating","Dating"],["both","Open to both"],["band","Bandmates and jam partners"],["pro","Professional colleagues"]];
+let EVENTS=[
+ {id:"e6",name:"Online talk: AI for beginners",city:"Online",venue:"Video",date:iso(addDays(9)),type:"Online",groups:[]},
+ {id:"e1",name:"Holiday party for everyone",city:"Boston, MA",venue:"Riverside Hall",date:iso(addDays(12)),type:"In person",groups:[]},
+ {id:"e2",name:"Supper club for new faces",city:"Boston, MA",venue:"Public dining room",date:iso(addDays(20)),type:"In person",groups:[]},
+ {id:"e3",name:"Jam night for all levels",city:"Boston, MA",venue:"Neighborhood music hall",date:iso(addDays(27)),type:"In person",groups:[]},
+ {id:"e4",name:"Winter birdwatchers walk",city:"Boston, MA",venue:"Blue Hills Reservation",date:iso(addDays(34)),type:"In person",groups:[]},
+ {id:"e5",name:"Tennis mixer",city:"Cambridge, MA",venue:"Public courts",date:iso(addDays(41)),type:"In person",groups:[]},
+ {id:"e7",name:"Vegan potluck",city:"Portland, OR",venue:"Community kitchen",date:iso(addDays(48)),type:"In person",groups:[]},
+ {id:"p1",name:"Boston fall birdwatchers event",city:"Boston, MA",venue:"Arnold Arboretum area",date:iso(addDays(-44)),type:"In person",groups:["Boston Fall Birdwatchers","Birdwatchers who attended"]},
+ {id:"p2",name:"Sci-fi book club on video",city:"Online",venue:"Video",date:iso(addDays(-20)),type:"Online",groups:[]},
+ {id:"p3",name:"Riverside jazz night",city:"Boston, MA",venue:"Riverside Hall",date:iso(addDays(-30)),type:"In person",groups:[]},
+ {id:"p4",name:"Hitchcock's Family Plot premiere",city:"Los Angeles, CA",venue:"Filmex, March 21, 1976",date:"1976-03-21",type:"In person",groups:["Family Plot Premiere Fans","Hitchcock film lovers"]},
+ {id:"p5",name:"Tame Impala, Boston",city:"Boston, MA",venue:"MGM Music Hall at Fenway",date:"2026-06-12",type:"In person",groups:["Tame Impala fans who were there"]}
+];
+const M=[
+ {id:"m1",n:"Maya R.",a:34,c:"Boston, MA",look:"both",idn:["Queer"],show:true,seek:["Friendship","Affection and cuddles (no sex)"],int:["Birdwatching","Hiking","Film","Photography","Kayaking"],went:["p1","p5"],going:["e4"]},
+ {id:"m2",n:"Danny K.",a:27,c:"Boston, MA",look:"friends",idn:["New in town"],show:true,seek:["Friendship"],int:["Board games","Video games","Live music","Cooking"],went:["p5","p3"],going:["e1"]},
+ {id:"m3",n:"Priya S.",a:41,c:"Cambridge, MA",look:"friends",idn:[],show:false,seek:["Friendship"],int:["Bandmates and jam partners","Guitar","Songwriting","Live music","Drums","Piano"],went:["p5","p3"],going:["e3"]},
+ {id:"m4",n:"Tom B.",a:71,c:"Boston, MA",look:"both",idn:["Veteran"],show:true,seek:["Friendship","Sex sometimes"],int:["Birdwatching","Gardening","Film","Dining","Chess"],went:["p1","p4"],going:["e2","e4"]},
+ {id:"m5",n:"Alex M.",a:24,c:"Boston, MA",look:"dating",idn:["Nonbinary"],show:true,seek:["Sex sometimes","Affection and cuddles (no sex)"],int:["Climbing","Cycling","Live music","Sci-fi books"],went:["p5","p2"],going:["e1","e6"]},
+ {id:"m6",n:"Rosa L.",a:58,c:"Portland, OR",look:"friends",idn:["Neurodivergent"],show:true,seek:["Friendship","Platonic (no sex)"],int:["Veganism","Cooking","Knitting","Gardening","Yoga"],went:["p2"],going:["e7"]},
+ {id:"m7",n:"Jordan W.",a:29,c:"Boston, MA",look:"dating",idn:["Gay"],show:true,seek:["Sex is important to me","Friendship"],int:["Tennis","Running","AI & tech","Dining","Pickleball"],went:["p3"],going:["e5","e2"]},
+ {id:"m8",n:"Eleanor H.",a:76,c:"Boston, MA",look:"both",idn:[],show:false,seek:["Friendship","Affection and cuddles (no sex)"],int:["Film","Baking","Board games","Birdwatching"],went:["p4","p1"],going:["e1","e4"]},
+ {id:"m9",n:"Sam T.",a:45,c:"Cambridge, MA",look:"friends",idn:["Trans"],show:true,seek:["Friendship"],int:["Bandmates and jam partners","Drums","Live music","Volleyball","Hiking"],went:["p5","p3"],going:["e3"]},
+ {id:"m10",n:"Lena P.",a:52,c:"Glasgow, UK",look:"both",idn:["Lesbian"],show:true,seek:["Friendship","Affection and cuddles (no sex)"],int:["Live music","Photography","Cycling","Film","Travel"],went:["p5"],going:["e6"]}
+];
+
+const EXTRA={m1:{prof:["Education"]},m2:{prof:["Tech and IT","Seeking a new role"]},m3:{roles:["Guitarist","Vocalist","Songwriter"],genres:["Folk","Rock","Indie"],bgoal:["Jam for fun","Start an original band"],prof:["Engineering"]},m4:{prof:["Construction","Engineering"]},m5:{roles:["Bassist"],genres:["Indie","Rock"],bgoal:["Join a cover band","Jam for fun"],prof:["Skilled trades"]},m6:{prof:["Social work"]},m7:{prof:["Tech and IT","Finance"]},m8:{prof:["Medical","Retired"]},m9:{roles:["Drummer","Percussion"],genres:["Rock","Jazz","Blues"],bgoal:["Jam for fun","Gig and perform"],prof:["Psychology"]},m10:{roles:["Vocalist"],genres:["Pop","R&B and soul","Folk"],bgoal:["Gig and perform","Write and record"],prof:["Medical","Nursing"],pgoal:["Peer support"]}};
+M.forEach(m=>{Object.assign(m,{roles:[],genres:[],bgoal:[],prof:[],pgoal:["Networking"]},EXTRA[m.id]||{})});
+const me={name:"Jess",going:new Set(),went:new Set(),req:new Set(),joined:new Set()};
+let CATS=[
+ {n:"Film",g:[{n:"Filmmakers",o:true},{n:"Film lovers",o:true},{n:"Documentary club",o:false}]},
+ {n:"Music",g:[{n:"Bandmates and jam partners",o:true},{n:"Songwriters circle",o:true},{n:"Live music buddies",o:true},{n:"Guitar players",o:true},{n:"Drummers",o:true},{n:"Open mic regulars",o:true},{n:"Tame Impala fans who were there",o:true},{n:"Music school and lessons",o:true}]},
+ {n:"Games",g:[{n:"Board game nights",o:true},{n:"Video game co-op",o:true},{n:"Tabletop RPG",o:false}]},
+ {n:"Outdoors",g:[{n:"Boston Fall Birdwatchers",o:true},{n:"Weekend hikers",o:true},{n:"Cyclists",o:true}]},
+ {n:"Sports",g:[{n:"Tennis mixer",o:true},{n:"Volleyball",o:true},{n:"Runners",o:true}]},
+ {n:"Food and drink",g:[{n:"Supper club",o:true},{n:"Vegan cooks",o:true},{n:"Bakers",o:true}]},
+ {n:"Books and writing",g:[{n:"Sci-fi book club",o:true},{n:"Writers",o:true},{n:"Poetry nights",o:true}]},
+ {n:"Tech and AI",g:[{n:"AI for beginners",o:true}]},
+ {n:"Arts and crafts",g:[{n:"Knitting circle",o:true},{n:"Photography walks",o:true},{n:"Makers",o:true}]},
+ {n:"Other",g:[]}
+];
+let THREADS=[
+ {id:"m2",unread:true,msgs:[{f:"t",t:"Hi Jess! I saw you were at the Tame Impala show too. Where were you sitting?"}]},
+ {id:"m1",unread:true,msgs:[{f:"t",t:"Are you going to the winter birdwatchers walk? I could use a walking buddy."}]},
+ {id:"m3",unread:false,msgs:[{f:"t",t:"I play guitar and write songs. Want to jam at the next jam night?"},{f:"m",t:"That sounds fun. I'm in!"}]}
+];
+const PRO=false; // true in the Professional preview edition
+const S={look:"any",roles:new Set(),genres:new Set(),bgoal:new Set(),prof:new Set(),pgoal:new Set(),seek:new Set(),mode:"any",int:new Set(),plan:3,cur:null,cal:new Date(today.getFullYear(),today.getMonth(),1)};
+
+const VIEWS=["home","discover","events","groups","inbox","plans"],LAB={home:"Home",discover:"Discover",events:"Events",groups:"Groups",inbox:"Inbox",plans:"Plans"};
+function go(v){if(!VIEWS.includes(v))v="home";location.hash=v;document.body.classList.toggle("home",v==="home");VIEWS.forEach(x=>$("v-"+x).classList.toggle("on",x===v));renderNav(v);scrollTo(0,0)}
+function renderNav(v){const u=THREADS.filter(t=>t.unread).length;$("nav").innerHTML=VIEWS.slice(1).map(x=>`<button class="${x===v?"on":""}" onclick="go('${x}')">${LAB[x]}${x==="inbox"&&u?`<span class="badge">${u}</span>`:""}</button>`).join("")+(PRO?`<span class="badge" style="background:#0FA38F;color:#fff;margin:0 4px">PRO</span>`:"")+`<span class="avatar">J</span>`}
+const evById=id=>EVENTS.find(e=>e.id===id);
+const isUp=e=>parse(e.date)>=today;
+
+/* DISCOVER */
+function chips(el,items,cur,fn,multi){$(el).innerHTML=items.map(([v,l])=>`<button type="button" class="chip ${(multi?cur.has(v):cur===v)?"on":""}" data-v="${esc(v)}">${esc(l)}</button>`).join("");$(el).onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset.v)}}
+function drawFilters(){
+ chips("fLook",LOOK.filter(l=>PRO||l[0]!=="pro"),S.look,v=>{S.look=v;drawFilters();search()});
+ chips("fSeek",SEEK.map(x=>[x,x]),S.seek,v=>{S.seek.has(v)?S.seek.delete(v):S.seek.add(v);drawFilters();search()},true);
+ chips("fMode",[["any","Any of my choices"],["all","All of my choices"]],S.mode,v=>{S.mode=v;drawFilters();search()});
+ const band=S.look==="band",pro=S.look==="pro";
+ $("boxSeek").hidden=band||pro;$("boxInt").hidden=band||pro;$("boxBand").hidden=!band;$("boxPro").hidden=!pro;
+ const tg=set=>v=>{set.has(v)?set.delete(v):set.add(v);drawFilters();search()};
+ chips("fRole",ROLES.map(x=>[x,x]),S.roles,tg(S.roles),true);chips("fGenre",GENRES.map(x=>[x,x]),S.genres,tg(S.genres),true);chips("fBGoal",BGOAL.map(x=>[x,x]),S.bgoal,tg(S.bgoal),true);
+ chips("fProf",PROF.map(x=>[x,x]),S.prof,tg(S.prof),true);chips("fPGoal",PGOAL.map(x=>[x,x]),S.pgoal,tg(S.pgoal),true);
+ const vis=INTERESTS.filter((x,i)=>S.moreI||i<24||S.int.has(x)).map(x=>[x,x]);
+ chips("fInt",vis,S.int,v=>{if(v==="__more"){S.moreI=!S.moreI;drawFilters();return}S.int.has(v)?S.int.delete(v):S.int.add(v);drawFilters();search()},true);
+ const mb=document.createElement("button");mb.type="button";mb.className="chip";mb.dataset.v="__more";mb.style.borderStyle="dashed";mb.textContent=S.moreI?"Show fewer":"Show more interests";$("fInt").appendChild(mb)}
+$("fId").innerHTML=`<option value="">Any identity</option>`+IDENT.map(x=>`<option>${x}</option>`).join("");
+function fillSelects(){
+ const mode=$("fEvMode").value,keep=$("fEv").value;
+ let list=EVENTS.filter(e=>mode==="going"?isUp(e):mode==="went"?!isUp(e):true);
+ $("fEv").innerHTML=`<option value="">Any event</option>`+list.map(e=>`<option value="${e.id}">${esc(e.name)} · ${esc(e.city)}</option>`).join("");
+ if(list.some(e=>e.id===keep))$("fEv").value=keep}
+function score(m){
+ const q=$("fQ").value.trim().toLowerCase(),loc=$("fLoc").value.trim().toLowerCase(),idn=$("fId").value,em=$("fEvMode").value,ev=$("fEv").value;
+ const checks=[],hits=[];
+ const add=(on,ok,label)=>{if(on){checks.push(ok);if(ok)hits.push(label)}};
+ if(["friends","dating","both"].includes(S.look))add(1,S.look===m.look||(S.look==="friends"&&m.look==="both")||(S.look==="dating"&&m.look==="both"),"");
+ if(q){const hay=[m.n,m.c,...m.int,...(m.show?m.idn:[])].join(" ").toLowerCase();add(1,hay.includes(q),"")}
+ if(loc)add(1,m.c.toLowerCase().includes(loc),"");
+ if(idn)add(1,m.show&&m.idn.includes(idn),"");
+ if(ev){const set=em==="went"?m.went:em==="going"?m.going:[...m.went,...m.going];add(1,set.includes(ev),"")}
+ else if(em){const set=em==="went"?m.went:m.going;add(1,set.length>0,"")}
+ if(S.look==="band"){add(1,m.roles.length>0,"");S.roles.forEach(x=>add(1,m.roles.includes(x),x));S.genres.forEach(x=>add(1,m.genres.includes(x),x));S.bgoal.forEach(x=>add(1,m.bgoal.includes(x),x))}
+ else if(S.look==="pro"){add(1,m.prof.length>0,"");S.prof.forEach(x=>add(1,m.prof.includes(x),x));S.pgoal.forEach(x=>add(1,m.pgoal.includes(x),x))}
+ else{S.seek.forEach(s=>add(1,m.seek.includes(s),s));S.int.forEach(i=>add(1,m.int.includes(i),i))}
+ const n=checks.filter(Boolean).length;
+ const ok=!checks.length||(S.mode==="all"?n===checks.length:n>0);
+ return{ok,n,hits:new Set(hits)}}
+function search(){
+ const rs=M.map(m=>({m,s:score(m)})).filter(x=>x.s.ok).sort((a,b)=>b.s.n-a.s.n);
+ $("count").textContent=`${rs.length} ${rs.length===1?"person":"people"}, closest matches first`;
+ if(!rs.length){$("results").innerHTML=`<div class="note" style="grid-column:1/-1">No matches yet. Try fewer filters, or start a group around this interest. <button class="btn sm" onclick="go('groups')">Start a group</button></div>`;return}
+ $("results").innerHTML=rs.map(({m,s})=>{
+  const shared=m.int.filter(i=>S.int.has(i)).length;
+  const evs=[...m.went.map(id=>["Was at",id]),...m.going.map(id=>["Going to",id])].slice(0,3).map(([k,id])=>`<span class="chip tag">${k} ${esc(evById(id).name)}</span>`).join("");
+  return`<div class="card"><div class="person"><div class="pav">${esc(m.n[0])}</div><div style="flex:1"><h3 style="margin:0">${esc(m.n)}, ${m.a}</h3><div class="muted">${esc(m.c)} · ${esc(LOOK.find(l=>l[0]===m.look)[1])}${shared?` · ${shared} shared`:""}</div></div></div>
+  <div style="margin-top:10px">${S.look==="band"?m.roles.map(i=>`<span class="chip tag ${S.roles.has(i)?"hit":""}">${esc(i)}</span>`).join("")+m.genres.map(i=>`<span class="chip tag ${S.genres.has(i)?"hit":""}" style="background:var(--soft)">${esc(i)}</span>`).join(""):S.look==="pro"?m.prof.map(i=>`<span class="chip tag ${S.prof.has(i)?"hit":""}">${esc(i)}</span>`).join(""):""}${S.look==="band"||S.look==="pro"?"":m.int.map(i=>`<span class="chip tag ${S.int.has(i)?"hit":""}">${esc(i)}</span>`).join("")}${m.show?m.idn.map(i=>`<span class="chip tag" style="background:var(--soft)">${esc(i)}</span>`).join(""):""}</div>
+  <div>${S.look==="band"||S.look==="pro"?"":m.seek.map(i=>`<span class="chip tag ${S.seek.has(i)?"hit":""}" style="background:#fff7ec">${esc(i)}</span>`).join("")}</div><div>${evs}</div>
+  <p style="margin-bottom:0"><button class="btn sm blue" data-hi="${m.id}">Say hello</button></p></div>`}).join("");
+ $("results").querySelectorAll("[data-hi]").forEach(b=>b.onclick=()=>{openThread(b.dataset.hi,true)})}
+["fQ","fLoc"].forEach(i=>$(i).oninput=search);$("fId").onchange=search;
+$("fEvMode").onchange=()=>{fillSelects();search()};$("fEv").onchange=search;
+$("fClear").onclick=()=>{S.look="any";S.roles.clear();S.genres.clear();S.bgoal.clear();S.prof.clear();S.pgoal.clear();S.seek.clear();S.int.clear();S.mode="any";$("fQ").value="";$("fLoc").value="";$("fId").value="";$("fEvMode").value="";$("fEv").value="";fillSelects();drawFilters();search()};
+
+/* EVENTS */
+function card(e,feat){const att=M.filter(m=>m.went.includes(e.id)||m.going.includes(e.id)),up=isUp(e),mine=up?me.going.has(e.id):me.went.has(e.id);
+ const cnt=att.length+(mine?1:0);
+ const line=cnt?`${cnt} ${up?"going":(cnt===1?"member was":"members were")+" there"}`:(up?"Be the first to say you're going":"Be the first to say you were there");
+ const names=att.slice(0,5).map(m=>`<span class="who">${esc(m.n)}</span>`).join("")+(mine?`<span class="who">You</span>`:"");
+ const gr=e.groups.map(g=>`<div class="sub"><div><b>${esc(g)}</b><br><small class="muted">Open to everyone who was there</small></div><button class="btn sm" data-jg="${esc(g)}">${me.joined.has(g)?"Joined":"Join group"}</button></div>`).join("");
+ return`<div class="${feat?"feat":"evt"} ${up?"s-up":"s-past"}"><div style="display:flex;justify-content:space-between" class="pill"><span>${up?"Upcoming":"Past"} · ${esc(e.city)}</span><span>${fmt(parse(e.date))}</span></div>
+ <h2 style="margin-top:8px">${esc(e.name)}</h2><div>${esc(e.venue)} · ${esc(e.type)}</div><p style="font-weight:700">${line}</p><div>${names}</div>
+ ${gr?`<p class="muted" style="margin-bottom:0">Groups from this event</p>${gr}`:""}
+ <p style="margin-bottom:0"><button class="btn sm ${feat?"dark":""}" data-ev="${e.id}">${up?(mine?"You're going ✓":"I'm going"):(mine?"You were there ✓":"I was there")}</button></p></div>`}
+function drawEvents(){
+ const up=EVENTS.filter(isUp).sort((a,b)=>a.date.localeCompare(b.date)),past=EVENTS.filter(e=>!isUp(e)).sort((a,b)=>b.date.localeCompare(a.date));
+ $("feat").innerHTML=up.length?`<h2>Next up</h2>`+card(up[0],true):"";
+ $("up").innerHTML=up.slice(1).map(e=>card(e)).join("")||`<p class="muted">No other events yet. Add one below!</p>`;
+ $("past").innerHTML=past.map(e=>card(e)).join("");
+ document.querySelectorAll("[data-ev]").forEach(b=>b.onclick=()=>{const e=evById(b.dataset.ev),set=isUp(e)?me.going:me.went;set.has(e.id)?set.delete(e.id):set.add(e.id);drawEvents()});
+ document.querySelectorAll("[data-jg]").forEach(b=>b.onclick=()=>{me.joined.has(b.dataset.jg)?me.joined.delete(b.dataset.jg):me.joined.add(b.dataset.jg);drawEvents()});
+ drawCal();fillSelects()}
+function drawCal(){const y=S.cal.getFullYear(),mo=S.cal.getMonth();
+ $("calT").textContent="Your calendar · "+S.cal.toLocaleDateString("en-US",{month:"long",year:"numeric"});
+ const mine=EVENTS.filter(e=>me.going.has(e.id)||me.went.has(e.id)),inM=mine.filter(e=>{const d=parse(e.date);return d.getFullYear()===y&&d.getMonth()===mo});
+ $("calS").textContent=inM.length?`${inM.length} event${inM.length>1?"s":""} this month`:"No events this month";
+ let h=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="h">${d}</div>`).join("");
+ const first=new Date(y,mo,1),start=new Date(y,mo,1-first.getDay());
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);if(i>=35&&d.getMonth()!==mo)break;
+  const evs=mine.filter(e=>e.date===iso(d));
+  h+=`<div class="d ${d.getMonth()!==mo?"o":""} ${d.getTime()===today.getTime()?"t":""}"><span>${d.getDate()}</span>${evs.map(e=>`<small title="${esc(e.name)}">${esc(e.name)}</small>`).join("")}</div>`}
+ $("cal").innerHTML=h;
+ $("calNote").textContent=mine.length?"Your events are shown above. Press the button on an event again to remove it.":'Nothing on your calendar yet. Press "I\'m going" on an event above and it will appear here.'}
+$("calP").onclick=()=>{S.cal=new Date(S.cal.getFullYear(),S.cal.getMonth()-1,1);drawCal()};
+$("calN").onclick=()=>{S.cal=new Date(S.cal.getFullYear(),S.cal.getMonth()+1,1);drawCal()};
+$("addForm").onsubmit=e=>{e.preventDefault();const id="u"+Date.now();EVENTS.push({id,name:$("addName").value.trim(),city:$("addCity").value.trim(),venue:"Hosted by you",date:$("addDate").value,type:$("addType").value,groups:[]});
+ $("addMsg").textContent="Thanks! In the live app, events are reviewed before they appear to everyone. Yours is shown here as a preview.";$("addForm").reset();drawEvents()};
+
+/* GROUPS */
+function drawCats(){const cs=CATS.filter(c=>c.g.length||c.n==="Other");
+ $("cats").innerHTML=cs.map((c,i)=>`<div class="acc ${i===(S.openCat??0)?"on":""}"><button data-c="${i}"><span>${esc(c.n)}</span><span>${c.g.length} group${c.g.length===1?"":"s"}</span></button><div class="body">${c.g.length?c.g.map(g=>`<div class="grp"><div><b>${esc(g.n)}</b><br><small class="muted">${g.o?"Open to join requests":"Invite only"}</small></div>${g.o?`<button class="btn sm ${me.req.has(g.n)?"org":""}" data-r="${esc(g.n)}">${me.req.has(g.n)?"Request sent":"Request to join"}</button>`:`<span class="muted">Ask a member for an invite</span>`}</div>`).join(""):`<p class="muted">No groups here yet. Start the first group!</p>`}</div></div>`).join("");
+ $("cats").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{S.openCat=+b.dataset.c;drawCats()});
+ $("cats").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{me.req.has(b.dataset.r)?me.req.delete(b.dataset.r):me.req.add(b.dataset.r);drawCats()})}
+let gWho="open";$("gWho").onclick=e=>{const b=e.target.closest("button");if(!b)return;gWho=b.dataset.v;[...$("gWho").children].forEach(x=>x.classList.toggle("on",x===b))};
+const KEYS={Film:["film","movie","cinema","documentary"],Music:["music","band","guitar","drum","jam","song","jazz","concert"],Games:["game","gaming","d&d","rpg"],Outdoors:["hike","bird","camp","garden","outdoor","climb"],Sports:["tennis","volleyball","run","soccer","sport","yoga"],"Food and drink":["food","cook","vegan","bake","dinner","supper","wine"],"Books and writing":["book","read","writ","poet"],"Tech and AI":["tech","ai ","code","robot"],"Arts and crafts":["knit","craft","paint","photo","art"]};
+$("gForm").onsubmit=e=>{e.preventDefault();const n=$("gName").value.trim();const low=n.toLowerCase()+" ";let cat="Other";for(const[k,v]of Object.entries(KEYS))if(v.some(w=>low.includes(w))){cat=k;break}
+ CATS.find(c=>c.n===cat).g.push({n,o:gWho==="open"});S.openCat=CATS.filter(c=>c.g.length||c.n==="Other").findIndex(c=>c.n===cat);$("gMsg").textContent=`Created in ${cat}. (Starting groups is part of Standard; unlocked in this preview.)`;$("gForm").reset();drawCats()};
+
+/* INBOX */
+function drawThreads(){$("threads").innerHTML=THREADS.map(t=>{const m=M.find(x=>x.id===t.id),l=t.msgs[t.msgs.length-1];return`<div class="th ${t.unread?"unread":""} ${S.cur===t.id?"on":""}" data-t="${t.id}"><b>${esc(m.n)}</b><small>${esc(l?l.t:"Say hello")}</small></div>`}).join("")||`<p class="muted" style="padding:16px">No messages yet. Find someone in Discover and say hello.</p>`;
+ $("threads").querySelectorAll("[data-t]").forEach(el=>el.onclick=()=>openThread(el.dataset.t));
+ renderNav("inbox")}
+function openThread(id,nav){if(!THREADS.find(t=>t.id===id))THREADS.unshift({id,unread:false,msgs:[]});S.cur=id;THREADS.find(t=>t.id===id).unread=false;if(nav)go("inbox");drawThreads();const t=THREADS.find(x=>x.id===id),m=M.find(x=>x.id===id);
+ $("convH").textContent=m.n+" · "+m.c;$("msgs").innerHTML=t.msgs.map(x=>`<div class="m ${x.f==="m"?"me":""}">${esc(x.t)}</div>`).join("")||`<p class="muted">Start the conversation. Try mentioning something you share: ${esc(m.int[0])}.</p>`;$("msgs").scrollTop=1e5;renderNav(nav?"inbox":location.hash.slice(1)||"inbox")}
+$("sendForm").onsubmit=e=>{e.preventDefault();const v=$("sendIn").value.trim();if(!v||!S.cur)return;THREADS.find(t=>t.id===S.cur).msgs.push({f:"m",t:v});$("sendIn").value="";openThread(S.cur)};
+
+/* PLANS */
+const P={Standard:{3:31.99,6:23.99,12:19.99},Premium:{3:34.99,6:25.99,12:21.99},Professional:{3:49.99,6:39.99,12:34.99}};
+function drawPlans(){$("len").innerHTML=[3,6,12].map(n=>`<button class="chip ${S.plan===n?"on":""}" style="margin:0" data-n="${n}">${n} months</button>`).join("");
+ $("len").onclick=e=>{const b=e.target.closest("button");if(b){S.plan=+b.dataset.n;drawPlans()}};
+ ["Standard","Premium"].forEach(k=>{const p=P[k][S.plan],id=k[0].toLowerCase();$(id+"P").textContent="$"+p.toFixed(2)+" a month";$(id+"B").textContent=`Billed $${(p*S.plan).toFixed(2)} for ${S.plan} months`});
+ {if($("prSel").options.length<2){const og1=document.createElement("optgroup");og1.label="Profession";const og2=document.createElement("optgroup");og2.label="Or tell people where you are";PROF.forEach((x,i)=>{const o=document.createElement("option");o.textContent=x;(i<4?og2:og1).appendChild(o)});$("prSel").appendChild(og1);$("prSel").appendChild(og2);if(PRO)$("prSel").value="Social work"}
+  const pp=P.Professional[S.plan];$("prP").textContent="$"+pp.toFixed(2)+" a month";$("prB").textContent=`Billed $${(pp*S.plan).toFixed(2)} for ${S.plan} months`;
+  const bt=$("prBtn");$("prSel").onchange=()=>{$("prErr").textContent="";if(PRO)$("planNote").innerHTML=`<b>You are on Belongin Professional</b> as <b>${esc($("prSel").value||"")}</b>. Professional colleague search is unlocked in Discover.`};
+  if(PRO){bt.textContent="Your plan ✓";bt.disabled=true;$("planNote").innerHTML=`<b>You are on Belongin Professional</b> as <b>${esc($("prSel").value)}</b>. Professional colleague search is unlocked in Discover.`}
+  else bt.onclick=()=>{if(!$("prSel").value){$("prErr").textContent="Choose your profession or title to continue.";$("prSel").focus();return}
+   $("planNote").innerHTML=`<b>Belongin Professional, ${S.plan} months, as ${esc($("prSel").value)}:</b> $${(pp*S.plan).toFixed(2)} billed up front ($${pp.toFixed(2)} a month). A separate plan for professionals; it does not include or replace Free, Standard or Premium. Preview only; no payment is taken.`}}
+ document.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{const k=b.dataset.plan,p=P[k][S.plan];$("planNote").innerHTML=`<b>${k}, ${S.plan} months:</b> $${(p*S.plan).toFixed(2)} billed up front ($${p.toFixed(2)} a month). Preview only; no payment is taken. Joining and searching stay free either way.`})}
+
+fillSelects();drawFilters();search();drawEvents();drawCats();drawThreads();drawPlans();
+
+if(!PRO){const t7=document.querySelector(".tile.t7");if(t7)t7.remove()}
+document.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{const l=t.dataset.look,it=t.dataset.int;if(l)S.look=l;if(it)S.int.add(it);if(l||it){drawFilters();search()}go(t.dataset.go)});
+(function(){const u=THREADS.filter(t=>t.unread).length;if(u)$("tileInbox").textContent=u+" new message"+(u>1?"s":"")})();
+addEventListener("hashchange",()=>go(location.hash.slice(1)));go(location.hash.slice(1)||"home");
+</script></body></html>
